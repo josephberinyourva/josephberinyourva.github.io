@@ -1,21 +1,39 @@
 <!doctype html><html><head><meta charset="utf-8"><style>
+/* Social preview card (1200x630). Render with headless Chrome, see the comment at the bottom. */
 @font-face{font-family:Inter;src:url("../inter.woff2") format("woff2");font-weight:100 900}
-*{box-sizing:border-box}html,body{margin:0;width:1200px;height:630px;overflow:hidden}
-body{font-family:Inter,sans-serif;background:#1a1a2e;color:#fff;display:grid;grid-template-columns:1fr 400px;}
-.copy{padding:72px 0 72px 80px;display:flex;flex-direction:column}
-.mark{display:flex;align-items:center;gap:14px;font-weight:750;font-size:26px}
-.mark span{display:grid;place-items:center;width:56px;height:56px;border-radius:14px;background:#fff;color:#1a1a2e;font-size:20px;box-shadow:inset 0 -5px 0 #06d6a0}
-.eyebrow{margin-top:auto;color:#06d6a0;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:20px}
-h1{font-size:58px;line-height:1.08;letter-spacing:-.03em;margin:14px 0 22px;font-weight:800}
-p{margin:0;font-size:24px;color:#b9bfd3}
-.photo{position:relative;margin:56px 64px 56px 0;border-radius:22px;overflow:hidden;border:3px solid #06d6a0}
-.photo img{width:100%;height:100%;object-fit:cover;object-position:center 20%}
+@font-face{font-family:Platypi;src:url("../platypi.woff2") format("woff2");font-weight:300 800}
+@font-face{font-family:Platypi;src:url("../platypi-italic.woff2") format("woff2");font-weight:300 800;font-style:italic}
+*{box-sizing:border-box}
+html,body{margin:0;width:1200px;height:630px;overflow:hidden}
+body{font-family:Inter,sans-serif;background:#faf7f0;color:#36352f;display:grid;grid-template-columns:1fr 440px;-webkit-font-smoothing:antialiased}
+.copy{padding:66px 0 68px 80px;display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:14px;font-family:Platypi,serif;font-weight:600;font-size:30px;color:#1b1d1a}
+.brand span{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#1f5c45;color:#faf7f0;font-style:italic;font-size:22px}
+.avail{margin-top:auto;display:flex;align-items:center;gap:14px;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:19px;color:#6a665b}
+.avail i{width:12px;height:12px;border-radius:50%;background:#2c9a62;box-shadow:0 0 0 5px rgba(44,154,98,.18)}
+h1{font-family:Platypi,serif;font-weight:600;font-size:66px;line-height:1.05;letter-spacing:-.02em;color:#1b1d1a;margin:18px 0 24px}
+h1 em{font-style:italic;color:#1f5c45;padding:0 .12em;margin:0 -.06em;border-radius:.3em .15em .35em .1em;
+  background:linear-gradient(100deg,rgba(255,214,51,.15),rgba(255,214,51,.6) 3%,rgba(255,214,51,.42) 55%,rgba(255,214,51,.58) 97%,rgba(255,214,51,.1)) no-repeat 0 88%/100% 52%}
+p{margin:0;font-size:23px;color:#6a665b}
+.photo{position:relative;align-self:center;justify-self:center;width:330px;margin:0 30px 0 0;padding:14px 14px 18px;background:#fff;border-radius:3px;transform:rotate(2.5deg);
+  box-shadow:0 1px 2px rgba(60,50,30,.12),0 30px 50px -26px rgba(60,50,30,.55)}
+.photo::before{content:"";position:absolute;top:-16px;left:50%;width:130px;height:34px;margin-left:-65px;background:rgba(240,226,178,.85);transform:rotate(-3deg);
+  box-shadow:0 1px 2px rgba(60,50,30,.12);clip-path:polygon(2% 10%,98% 0,100% 90%,0 100%)}
+.photo .img{background:#f1e9d8}
+.photo img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 20%;mix-blend-mode:multiply}
+.photo figcaption{padding:12px 4px 0;font-family:Platypi,serif;font-style:italic;font-weight:500;font-size:22px;color:#1b1d1a}
 </style></head><body>
 <div class="copy">
-  <div class="mark"><span>JB</span>Joseph Berin</div>
-  <div class="eyebrow">Available for new clients · Iloilo, PH</div>
-  <h1>E-commerce VA &amp;<br>AI Automation Specialist</h1>
+  <div class="brand"><span>JB</span>Joseph Berin</div>
+  <div class="avail"><i></i>Available for new clients · Iloilo, Philippines</div>
+  <h1>E-commerce VA &amp;<br><em>AI Automation</em><br>Specialist</h1>
   <p>Listings · Product research · Workflows · Admin support</p>
 </div>
-<div class="photo"><img src="../joseph-berin.jpeg" alt=""></div>
+<figure class="photo"><div class="img"><img src="../joseph-berin.jpeg" alt=""></div><figcaption>Joseph Nacion Berin</figcaption></figure>
 </body></html>
+<!--
+Render to og-image.png (from the repo root):
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars --force-device-scale-factor=1 \
+  --window-size=1200,630 --virtual-time-budget=4000 --user-data-dir=/tmp/og-chrome \
+  --screenshot="$PWD/og-image.png" "file://$PWD/tools/og-image.html"
+-->

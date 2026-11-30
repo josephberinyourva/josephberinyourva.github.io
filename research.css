@@ -1,20 +1,29 @@
 @font-face { font-family: "Inter"; src: url("inter.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Platypi"; src: url("platypi.woff2") format("woff2"); font-weight: 300 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "Platypi"; src: url("platypi-italic.woff2") format("woff2"); font-weight: 300 800; font-style: italic; font-display: swap; }
 
+/* Same palette as the homepage: warm paper, ink, deep green, highlighter yellow */
 :root {
-  --navy: #1a1a2e;
-  --blue: #0f3460;
-  --teal: #06d6a0;
-  --teal-dark: #04936e;
-  --ink: #2b2d3a;
-  --muted: #5f6475;
-  --line: #e4e6ee;
-  --bg-alt: #f5f7fb;
-  --radius: 14px;
-  --shadow: 0 1px 2px rgba(26, 26, 46, .06), 0 8px 24px rgba(26, 26, 46, .06);
+  --navy: #1b1d1a;
+  --blue: #1f5c45;
+  --teal: #1f5c45;
+  --teal-dark: #1f5c45;
+  --ink: #36352f;
+  --muted: #6a665b;
+  --line: #e2dacb;
+  --bg-alt: #f1eadc;
+  --paper: #faf7f0;
+  --card: #fffdf8;
+  --marker: rgba(255, 214, 51, .55);
+  --serif: "Platypi", "Iowan Old Style", Georgia, serif;
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  --radius: 10px;
+  --shadow: 0 1px 0 rgba(60, 50, 30, .04), 0 14px 30px -22px rgba(60, 50, 30, .4);
 }
 
 * { box-sizing: border-box; }
-body { margin: 0; background: #fff; color: var(--ink); font: 16px/1.7 "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.7 "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+::selection { background: rgba(255, 214, 51, .6); color: var(--navy); }
 a { color: var(--blue); text-underline-offset: 3px; }
 img { max-width: 100%; display: block; }
 h1, h2, h3, p { margin: 0; }
@@ -170,3 +179,28 @@ table.data td:last-child { white-space: normal; }
 table.data tr.flag td { background: #fff8e6; }
 table.data tr.flag td:last-child { color: #8a5a00; font-weight: 600; }
 .empty { color: #b0b5c3; font-style: italic; }
+
+/* ---------- Theme layer (matches the homepage) ---------- */
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; letter-spacing: -.012em; }
+.case-intro h1 { font-weight: 600; line-height: 1.08; }
+.case-kicker, .section-line > span, .finding-pair span, .reply-note > span, .draft span {
+  font-family: var(--mono); font-weight: 500; letter-spacing: .06em;
+}
+.case-meta span { font-family: var(--mono); font-weight: 500; background: var(--card); border-color: #cdc2ad; }
+.research-nav { border-bottom-color: #cdc2ad; }
+.research-nav a:not(.research-brand):not(:last-child):hover {
+  color: var(--navy); background: linear-gradient(var(--marker), var(--marker)) no-repeat 0 88% / 100% .45em;
+}
+.research-brand { font-family: var(--serif); font-weight: 600 !important; font-size: 1.12rem !important; }
+.research-brand .brand-mark {
+  border-radius: 50%; background: var(--blue); color: var(--paper); box-shadow: none;
+  font-family: var(--serif); font-style: italic; font-weight: 600; font-size: .92rem;
+}
+.research-nav a:last-child, .case-button { border-radius: 999px; }
+.research-nav a:last-child:hover, .case-button:hover { background: var(--blue); }
+.product-record, .note-grid article, .search-preview, .finding-pair > div + div, .table-scroll { background: var(--card); }
+.editor-note { border-left-color: #f2c94c; background: #fff6d6; }
+.metric-row strong { font-family: var(--serif); font-weight: 600; color: var(--blue); }
+.metric-row > div { background: var(--card); }
+footer { border-top-color: #cdc2ad; }
+footer a { color: var(--navy); background: linear-gradient(var(--marker), var(--marker)) no-repeat 0 90% / 100% .42em; }

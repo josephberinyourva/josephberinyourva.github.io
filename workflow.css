@@ -1,22 +1,31 @@
 @font-face { font-family: "Inter"; src: url("inter.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Platypi"; src: url("platypi.woff2") format("woff2"); font-weight: 300 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "Platypi"; src: url("platypi-italic.woff2") format("woff2"); font-weight: 300 800; font-style: italic; font-display: swap; }
 
+/* Same palette as the homepage. --teal is the highlighter yellow: it is only used as an accent on the dark demo panels. */
 :root {
-  --navy: #1a1a2e;
-  --blue: #0f3460;
-  --accent: #1f6feb;
-  --teal: #06d6a0;
-  --teal-dark: #04936e;
-  --ink: #2b2d3a;
-  --muted: #5f6475;
-  --line: #e4e6ee;
-  --bg-alt: #f5f7fb;
-  --planned: #8660a2;
-  --radius: 14px;
-  --shadow: 0 1px 2px rgba(26, 26, 46, .06), 0 8px 24px rgba(26, 26, 46, .06);
+  --navy: #1b1d1a;
+  --blue: #1f5c45;
+  --accent: #1f5c45;
+  --teal: #ffd84d;
+  --teal-dark: #1f5c45;
+  --ink: #36352f;
+  --muted: #6a665b;
+  --line: #e2dacb;
+  --bg-alt: #f1eadc;
+  --paper: #faf7f0;
+  --card: #fffdf8;
+  --marker: rgba(255, 214, 51, .55);
+  --planned: #8a5a7a;
+  --serif: "Platypi", "Iowan Old Style", Georgia, serif;
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  --radius: 10px;
+  --shadow: 0 1px 0 rgba(60, 50, 30, .04), 0 14px 30px -22px rgba(60, 50, 30, .4);
 }
 
 * { box-sizing: border-box; }
-body { margin: 0; background: #fff; color: var(--ink); font: 16px/1.65 "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.65 "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+::selection { background: rgba(255, 214, 51, .6); color: var(--navy); }
 button, input, select, textarea { font: inherit; }
 a { color: var(--blue); text-underline-offset: 3px; }
 button, a, input, select, textarea { touch-action: manipulation; }
@@ -198,3 +207,34 @@ footer { padding: 32px 24px; text-align: center; font-size: .9rem; color: var(--
   .map-scroll::after { content: "Scroll sideways to see every step →"; display: block; position: sticky; left: 0; background: #e8ecf3; font-size: .8rem; padding: 10px; color: var(--muted); }
 }
 @media (prefers-reduced-motion: reduce) { .workflow-node, .connector { transition: none; } }
+
+/* ---------- Theme layer (matches the homepage) ---------- */
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; letter-spacing: -.012em; }
+h1 em { color: var(--blue); box-shadow: none; background: linear-gradient(var(--marker), var(--marker)) no-repeat 0 88% / 100% .5em; }
+.eyebrow, .scope, .node-step, .map-name, .draft span, .stamp span, .stamp small { font-family: var(--mono); font-weight: 500; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible { outline-color: var(--blue); }
+.result :focus-visible, .cta :focus-visible, .map-toolbar :focus-visible, .node-inspector :focus-visible { outline-color: var(--teal); }
+header { border-bottom-color: #cdc2ad; }
+.brand { font-family: var(--serif); font-weight: 600 !important; font-size: 1.12rem !important; }
+.brand-mark {
+  border-radius: 50%; background: var(--blue); color: var(--paper); box-shadow: none;
+  font-family: var(--serif); font-style: italic; font-weight: 600; font-size: .92rem;
+}
+.contact, .cta > a, .run { border-radius: 999px; }
+.panel, .workflow-node, .map-footer, .draft { background: var(--card); }
+input, select, textarea { border-color: #d6ccb9; background: var(--card); }
+.scenarios button, .queue button { background: var(--card); }
+.scenarios button:hover, .queue button:not(:disabled):hover { border-color: var(--blue); background: #e3ede5; }
+.result, .cta, .map-toolbar, .node-inspector, .stamp { color: #e6e0d2; }
+.node-inspector dt { color: #b3aa98; }
+.flow b { color: var(--teal); }
+.map-canvas { background-image: radial-gradient(#cdc2ad 1px, transparent 1px); }
+.connector { stroke: #b5aa95; }
+.connections { color: #9c927f; }
+.workflow-node { border-color: #d9cfbd; box-shadow: 0 2px 6px rgba(60, 50, 30, .07); }
+.workflow-node[aria-pressed="true"] { outline-color: var(--blue); }
+.workflow-node.executed { box-shadow: 0 0 0 3px rgba(31, 92, 69, .18); }
+.workflow-node.executed .node-status, .legend-dot { background: var(--blue); }
+.planned-node { background: #fbf6f8; }
+.connector.planned { stroke: #c4a3b8; }
+.map-scroll::after { background: var(--bg-alt); }

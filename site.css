@@ -134,7 +134,9 @@ nav a:not(.btn):hover { color: var(--ink); background-size: 100% .45em; }
 .dot { flex: none; width: 9px; height: 9px; border-radius: 50%; background: #2c9a62; box-shadow: 0 0 0 4px rgba(44, 154, 98, .18); }
 .role { font-weight: 600; color: var(--green); margin: 0 0 14px; font-size: 1.02rem; }
 .lead { font-size: 1.15rem; color: var(--text); max-width: 35em; }
-.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin: 32px 0 44px; }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin: 32px 0 16px; }
+.tagline { margin: 0 0 36px; font-family: var(--serif); font-style: italic; font-size: 1.12rem; color: var(--green); }
+.btn { text-align: center; }
 
 .quick-facts { list-style: none; margin: 0; padding: 22px 0 0; display: flex; flex-wrap: wrap; border-top: 1px solid var(--line-strong); }
 .quick-facts li { display: flex; flex-direction: column; padding-right: 30px; margin-right: 30px; border-right: 1px solid var(--line); }
@@ -337,6 +339,41 @@ nav a:not(.btn):hover { color: var(--ink); background-size: 100% .45em; }
 .footer-inner p { margin: 0; }
 .footer-inner a { color: var(--ink); text-decoration: none; font-weight: 600; }
 
+/* "Sound familiar?" sticky notes */
+.pain-grid { list-style: none; margin: 0; padding: 12px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px; }
+.note {
+  position: relative; padding: 32px 24px 34px; background: #fff3b4; color: var(--ink);
+  font-family: var(--serif); font-size: 1.15rem; font-weight: 500; line-height: 1.4;
+  box-shadow: 0 1px 2px rgba(60, 50, 30, .1), 0 18px 24px -18px rgba(60, 50, 30, .55);
+  transform: rotate(-1.2deg);
+}
+.note:nth-child(2) { transform: rotate(1deg); background: #fff7cc; }
+.note:nth-child(3) { transform: rotate(-.5deg); }
+.note:nth-child(4) { transform: rotate(1.3deg); background: #fff7cc; }
+.note::before { /* tape */
+  content: ""; position: absolute; top: -12px; left: 50%; width: 86px; height: 24px; margin-left: -43px;
+  background: rgba(255, 255, 255, .6); box-shadow: 0 1px 2px rgba(60, 50, 30, .1); transform: rotate(-2deg);
+}
+.pain-close { margin: 52px 0 0; font-family: var(--serif); font-size: 1.4rem; font-weight: 500; color: var(--ink); }
+.pain-close .link-arrow { display: inline-block; margin-left: 4px; font-family: var(--sans); font-size: 1rem; }
+
+/* Services extras */
+.service.also { border-top-style: dashed; }
+.service.also .icon { border-style: dashed; }
+.service p a { color: var(--green); font-weight: 600; }
+
+/* Tool groups */
+.tool-groups { display: grid; gap: 20px; margin-top: 10px; }
+.group-label { margin: 0 0 8px; font-family: var(--mono); font-size: .74rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.tool-groups .chips { margin: 0; }
+.tool-groups > div:first-child .chips li { border-color: var(--green); color: var(--green); font-weight: 600; }
+
+/* Rates extras */
+.plan .price small { font-family: var(--sans); font-size: .95rem; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+.steps-label { margin: 30px 0 0; }
+.steps-label + .steps { margin-top: 14px; }
+.footer-note { font-family: var(--serif); font-style: italic; color: var(--text); }
+
 /* Sticky call button on phones */
 .mobile-cta { display: none; }
 
@@ -344,7 +381,7 @@ nav a:not(.btn):hover { color: var(--ink); background-size: 100% .45em; }
 @media (max-width: 960px) {
   .hero-grid, .about-grid, .tools-grid, .contact-grid, .ai-plans, .faq-grid { grid-template-columns: 1fr; gap: 40px; }
   .faq-grid { gap: 24px; }
-  .service-grid, .work-grid { grid-template-columns: 1fr 1fr; }
+  .service-grid, .work-grid, .pain-grid { grid-template-columns: 1fr 1fr; }
   .work-lead, .work-all { grid-column: 1 / -1; }
   .plans { grid-template-columns: 1fr; max-width: 560px; margin-inline: auto; gap: 30px; }
   /* Compact profile row, so the headline and call button stay near the top of the screen */
@@ -398,6 +435,7 @@ nav a:not(.btn):hover { color: var(--ink); background-size: 100% .45em; }
     transform: translateY(110%); visibility: hidden; transition: transform .3s, visibility .3s;
   }
   .mobile-cta.show { transform: none; visibility: visible; }
+  .mobile-cta .btn { padding: 11px 18px; font-size: .95rem; line-height: 1.35; }
 }
 @media (max-width: 560px) {
   .hero-actions { flex-direction: column; align-items: stretch; gap: 16px; }
@@ -410,6 +448,9 @@ nav a:not(.btn):hover { color: var(--ink); background-size: 100% .45em; }
   .quick-facts li:last-child { border-bottom: 0; }
   .quick-facts strong { font-size: 1.15rem; }
   .card { padding: 26px; }
+  .pain-grid { grid-template-columns: 1fr; gap: 22px; }
+  .note { padding: 26px 22px 28px; }
+  .pain-close { font-size: 1.2rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

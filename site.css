@@ -58,7 +58,8 @@ body {
 
 img { max-width: 100%; height: auto; display: block; }
 a { color: var(--green); }
-h1, h2, h3 { font-family: var(--serif); font-weight: 600; color: var(--ink); line-height: 1.12; margin: 0 0 .5em; letter-spacing: -.015em; }
+h1, h2, h3, h4 { font-family: var(--serif); font-weight: 600; color: var(--ink); line-height: 1.12; margin: 0 0 .5em; letter-spacing: -.015em; }
+h4 { font-size: 1.3rem; }
 h1 { font-size: clamp(2.4rem, 4.7vw, 3.75rem); line-height: 1.06; letter-spacing: -.025em; }
 h2 { font-size: clamp(2rem, 3.6vw, 2.85rem); }
 h3 { font-size: 1.3rem; }
@@ -210,7 +211,12 @@ nav a:not(.btn):hover { color: var(--ink); background-size: 100% .45em; }
   display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 16px;
   border: 1.5px solid var(--green); border-radius: 50%; color: var(--green);
 }
-.service h3 { margin-bottom: 8px; }
+.service h3, .service h4 { margin-bottom: 8px; }
+.service-group + .service-group { margin-top: 64px; }
+.group-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 18px; margin-bottom: 20px; }
+.group-head h3 { margin: 0; font-size: 1.75rem; }
+.group-head p { margin: 0; font-family: var(--mono); font-size: .8rem; color: var(--muted); }
+.also-line { margin: 44px 0 0; padding-top: 22px; border-top: 1px dashed var(--line-strong); color: var(--muted); }
 .service p { color: var(--muted); margin: 0; }
 
 /* Work */
@@ -341,16 +347,17 @@ nav a:not(.btn):hover { color: var(--ink); background-size: 100% .45em; }
 .footer-inner a { color: var(--ink); text-decoration: none; font-weight: 600; }
 
 /* "Sound familiar?" sticky notes */
-.pain-grid { list-style: none; margin: 0; padding: 12px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px; }
+.pain-grid { list-style: none; margin: 0; padding: 12px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px 30px; }
 .note {
   position: relative; padding: 32px 24px 34px; background: #fff3b4; color: var(--ink);
   font-family: var(--serif); font-size: 1.15rem; font-weight: 500; line-height: 1.4;
   box-shadow: 0 1px 2px rgba(60, 50, 30, .1), 0 18px 24px -18px rgba(60, 50, 30, .55);
   transform: rotate(-1.2deg);
 }
-.note:nth-child(2) { transform: rotate(1deg); background: #fff7cc; }
-.note:nth-child(3) { transform: rotate(-.5deg); }
-.note:nth-child(4) { transform: rotate(1.3deg); background: #fff7cc; }
+.note:nth-child(even) { background: #fff7cc; }
+.note:nth-child(3n + 2) { transform: rotate(1deg); }
+.note:nth-child(3n) { transform: rotate(-.4deg); }
+.note:nth-child(4) { transform: rotate(1.2deg); }
 .note::before { /* tape */
   content: ""; position: absolute; top: -12px; left: 50%; width: 86px; height: 24px; margin-left: -43px;
   background: rgba(255, 255, 255, .6); box-shadow: 0 1px 2px rgba(60, 50, 30, .1); transform: rotate(-2deg);

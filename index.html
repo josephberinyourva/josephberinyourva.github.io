@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-mode="human">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -32,19 +32,32 @@
   "sameAs": ["https://www.upwork.com/freelancers/~01b0ec18f4e9bf7693"]
 }
 </script>
+<script>
+/* Pick the mode before the page paints: ?mode=cyborg in the link, or the visitor's last choice */
+(function () {
+  var mode = null;
+  try { mode = new URLSearchParams(location.search).get("mode") || localStorage.getItem("mode"); } catch (e) {}
+  if (mode === "cyborg") document.documentElement.setAttribute("data-mode", "cyborg");
+})();
+</script>
 <meta name="theme-color" content="#faf7f0">
 <link rel="icon" href="favicon.svg">
 <link rel="preload" href="platypi.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=8">
-<script src="site.js?v=4" defer></script>
+<link rel="stylesheet" href="site.css?v=9">
+<script src="site.js?v=5" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false"><filter id="duo" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".33 .33 .33 0 0 .33 .33 .33 0 0 .33 .33 .33 0 0 0 0 0 1 0"/><feComponentTransfer><feFuncR type="table" tableValues="0.02 0.5"/><feFuncG type="table" tableValues="0.07 0.88"/><feFuncB type="table" tableValues="0.13 1"/></feComponentTransfer></filter></svg>
 
 <header class="site-header">
   <div class="wrap nav">
     <a class="brand" href="#top" aria-label="Joseph Berin, back to top"><span class="brand-mark">JB</span><span class="brand-name">Joseph Berin</span></a>
+    <div class="mode-switch mode-switch-sm" role="group" aria-label="Pick your Joseph">
+      <button type="button" data-set-mode="human" aria-pressed="true" aria-label="Human mode: e-commerce" title="Human mode: e-commerce"><span class="thumb thumb-human"><img src="joseph.webp" alt="" width="28" height="35"></span></button>
+      <button type="button" data-set-mode="cyborg" aria-pressed="false" aria-label="Cyborg mode: automation" title="Cyborg mode: automation"><span class="thumb thumb-cyborg"><img src="joseph-cutout.webp" alt="" width="28" height="35"></span></button>
+    </div>
     <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
       <span></span><span></span>
     </button>
@@ -66,28 +79,93 @@
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <p class="avail"><span class="dot" aria-hidden="true"></span>Available for new clients · Iloilo, Philippines</p>
-      <p class="role">E-commerce VA &amp; AI Automation Specialist</p>
-      <h1>Your apps should talk to each other.<br> <em class="mark">I'll introduce them.</em></h1>
-      <p class="lead">I help online stores and growing businesses in two ways: hands-on e-commerce support (product listings, product research, and catalog cleanup) and automations that connect your tools, built with Zapier, Make, and n8n. AI handles the first draft where it makes sense, and every task gets a human check, so nothing goes out that you wouldn't sign off on.</p>
-      <div class="hero-actions">
+
+      <div class="mode-pick">
+        <p class="mode-q">Pick your Joseph. <span>Human for hands-on store work, cyborg for automation.</span></p>
+        <div class="mode-switch" role="group" aria-label="Pick your Joseph">
+          <button type="button" data-set-mode="human" aria-pressed="true"><span class="thumb thumb-human"><img src="joseph.webp" alt="" width="30" height="38"></span>Human</button>
+          <button type="button" data-set-mode="cyborg" aria-pressed="false"><span class="thumb thumb-cyborg"><img src="joseph-cutout.webp" alt="" width="30" height="38"></span>Cyborg</button>
+        </div>
+      </div>
+
+      <p class="role" data-show="human">E-commerce VA · Listings, catalogs &amp; research</p>
+      <p class="role" data-show="cyborg">AI Automation Specialist · Zapier, Make &amp; n8n</p>
+
+      <h1 data-show="human">Clean product listings and catalogs, <em class="mark">so you can focus on selling.</em></h1>
+      <h1 data-show="cyborg">Your apps should talk to each other.<br> <em class="mark">I'll introduce them.</em></h1>
+
+      <p class="lead" data-show="human">I'm Joseph, an e-commerce VA from the Philippines. I write product listings, organize SKUs and variants, research products and competitors, and clean up messy catalogs. Every detail gets checked against its source before it reaches you.</p>
+      <p class="lead" data-show="cyborg">I help companies and growing businesses connect their tools and automate repetitive processes, from lead follow-ups and customer requests to reports and approvals, using Zapier, Make, and n8n. AI handles the first draft where it makes sense, and every workflow has a human check, so nothing goes out that you wouldn't sign off on.</p>
+
+      <div class="hero-actions" data-show="human">
+        <a class="btn" href="https://calendly.com/josephberin12356/30min" target="_blank" rel="noopener">Get help with your listings (free&nbsp;call)</a>
+        <a class="link-arrow" href="#rates">Try me for $18 <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="hero-actions" data-show="cyborg">
         <a class="btn" href="https://calendly.com/josephberin12356/30min" target="_blank" rel="noopener">Let's find your first automation (free&nbsp;call)</a>
         <a class="link-arrow" href="#rates">Start with a $49 Workflow Blueprint <span aria-hidden="true">→</span></a>
       </div>
-      <p class="tagline">Fast like a robot. Careful like a human.</p>
-      <ul class="quick-facts" aria-label="Quick facts">
+
+      <p class="tagline" data-show="human">Every detail, checked against its source.</p>
+      <p class="tagline" data-show="cyborg">Fast like a robot. Careful like a human.</p>
+
+      <ul class="quick-facts" aria-label="Quick facts" data-show="human">
         <li><strong>Listings · Catalogs</strong><span>E-commerce support</span></li>
-        <li><strong>Zapier · Make · n8n</strong><span>Automation</span></li>
-        <li><strong>Human-checked</strong><span>Every task</span></li>
+        <li><strong>$18</strong><span>To try me</span></li>
+        <li><strong>US · UK · AU</strong><span>Time zones covered</span></li>
+      </ul>
+      <ul class="quick-facts" aria-label="Quick facts" data-show="cyborg">
+        <li><strong>Zapier · Make · n8n</strong><span>Tools I build with</span></li>
+        <li><strong>Human-checked</strong><span>Every workflow</span></li>
+        <li><strong>From $49</strong><span>Start small</span></li>
       </ul>
     </div>
-    <figure class="hero-photo">
+
+    <figure class="hero-photo" data-show="human">
       <picture>
         <source srcset="joseph.webp" type="image/webp">
         <img src="joseph-berin.jpeg" alt="Portrait of Joseph Berin" width="720" height="900" fetchpriority="high">
       </picture>
       <figcaption>
         <strong>Joseph Nacion Berin</strong>
-        <span>E-commerce VA · AI Automation</span>
+        <span>E-commerce VA · Human mode</span>
+      </figcaption>
+    </figure>
+
+    <figure class="cyborg-photo" data-show="cyborg">
+      <div class="hud">
+        <div class="stack">
+          <img class="base" src="joseph-cutout.webp" alt="Joseph Berin as a cyborg: half of his face shown as a hologram with circuit lines and a glowing eye" width="720" height="900" loading="lazy">
+          <img class="tech" src="joseph-cutout.webp" alt="" width="720" height="900" loading="lazy">
+          <span class="scanlines" aria-hidden="true"></span>
+          <svg class="overlay" viewBox="0 0 720 900" fill="none" stroke="#4fd1ff" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="367,0 367,279 379,306 364,351 372,405 361,468 372,531 364,594 367,900" stroke-width="3"/>
+            <g stroke-width="3">
+              <path d="M372 300 H418 L446 272 H500"/>
+              <path d="M376 330 H402 L414 318"/>
+              <path d="M372 432 H404 L428 456 V498 H474"/>
+              <path d="M368 560 H398 L424 586 H468"/>
+              <path d="M470 430 V472 L494 496"/>
+              <path d="M498 318 V360"/>
+            </g>
+            <g fill="#0b1620" stroke-width="3">
+              <circle cx="500" cy="272" r="6"/><circle cx="414" cy="318" r="5"/><circle cx="474" cy="498" r="6"/>
+              <circle cx="468" cy="586" r="6"/><circle cx="494" cy="496" r="5"/><circle cx="498" cy="360" r="5"/>
+            </g>
+            <g fill="#4fd1ff" stroke="none">
+              <circle cx="379" cy="306" r="4"/><circle cx="372" cy="405" r="4"/><circle cx="372" cy="531" r="4"/>
+            </g>
+            <circle cx="442" cy="378" r="30" stroke-width="3"/>
+            <circle cx="442" cy="378" r="17" stroke-width="2"/>
+            <circle class="eye-core" cx="442" cy="378" r="7" fill="#4fd1ff" stroke="none"/>
+            <path d="M442 340 V350 M442 406 V416 M404 378 H414 M470 378 H480" stroke-width="3"/>
+          </svg>
+        </div>
+        <p class="meta"><span>J. BERIN // AI AUTOMATION</span><span><b>●</b> ONLINE</span></p>
+      </div>
+      <figcaption class="cy-cap">
+        <strong>Joseph Nacion Berin</strong>
+        <span>AI Automation · Cyborg mode</span>
       </figcaption>
     </figure>
   </div>
@@ -100,15 +178,19 @@
       <p class="eyebrow">The usual suspects</p>
       <h2>Sound familiar?</h2>
     </div>
-    <ul class="pain-grid">
+    <ul class="pain-grid" data-show="human">
       <li class="note">New products are stuck in a supplier sheet instead of your store.</li>
       <li class="note">Half your listings say "navy" and the other half say "dark blue."</li>
+      <li class="note">Your product photos are named things like IMG_4821.jpg.</li>
+      <li class="note">Your listings were written by five different people, and it shows.</li>
+    </ul>
+    <ul class="pain-grid" data-show="cyborg">
       <li class="note">Your CRM is only as up to date as the last person who remembered to update it.</li>
       <li class="note">New leads wait hours for a reply because someone has to forward the email first.</li>
       <li class="note">Your weekly report takes half a day, and nobody reads past page one.</li>
       <li class="note">Your team uses ten apps, and none of them talk to each other.</li>
     </ul>
-    <p class="pain-close">Good news: a lot of this can run on its own. <a class="link-arrow" href="#services">Let's figure out which part to start with <span aria-hidden="true">→</span></a></p>
+    <p class="pain-close">Good news: a lot of this can be fixed. <a class="link-arrow" href="#services">Let's figure out where to start <span aria-hidden="true">→</span></a></p>
   </div>
 </section>
 
@@ -117,10 +199,11 @@
   <div class="wrap">
     <div class="section-head">
       <p class="eyebrow">Services</p>
-      <h2>I do the detail work, <em>and teach your apps to do the rest.</em></h2>
+      <h2 data-show="human">The work behind your product pages, <em>handled.</em></h2>
+      <h2 data-show="cyborg">A few things we can put on <em>autopilot.</em></h2>
     </div>
 
-    <div class="service-group">
+    <div class="service-group" data-show="human">
       <div class="group-head">
         <h3>E-commerce support</h3>
         <p>Hands-on help for your online store, at $6/hr.</p>
@@ -142,9 +225,11 @@
           <p>Fix duplicate SKUs, messy variants, and missing details across your whole catalog.</p>
         </article>
       </div>
+      <p class="also-line">Also available at $6/hr: inbox &amp; calendar management, and Canva &amp; CapCut graphics.</p>
+      <p class="other-mode">Need things to run on their own? <button type="button" class="link-btn" data-set-mode="cyborg">Switch to cyborg Joseph →</button></p>
     </div>
 
-    <div class="service-group">
+    <div class="service-group" data-show="cyborg">
       <div class="group-head">
         <h3>AI automation</h3>
         <p>Built in Zapier, Make, or n8n, starting with a $49 Blueprint.</p>
@@ -176,9 +261,8 @@
           <p>Approvals, reminders, and onboarding checklists that move along on their own.</p>
         </article>
       </div>
+      <p class="other-mode">Need hands-on help with your store? <button type="button" class="link-btn" data-set-mode="human">Switch to human Joseph →</button></p>
     </div>
-
-    <p class="also-line">Also available at $6/hr: inbox &amp; calendar management, and Canva &amp; CapCut graphics.</p>
   </div>
 </section>
 
@@ -308,9 +392,51 @@
     <div class="section-head">
       <p class="eyebrow">Rates</p>
       <h2>Start small. <span class="mark">Nobody likes a big scary invoice.</span></h2>
-      <p class="muted">E-commerce support is $6/hr, starting with an $18 task. Automation projects start with a $49 Blueprint, so we only build what's worth automating. All prices in USD.</p>
+      <p class="muted" data-show="human">One simple rate: $6/hr. Start with a small paid task, then choose the hours that fit your workload. All prices in USD.</p>
+      <p class="muted" data-show="cyborg">Automation projects start with a $49 Blueprint, so we only build what's worth automating. All prices in USD.</p>
     </div>
-    <div class="plans">
+
+    <div class="plans" data-show="human">
+      <article class="card plan featured">
+        <p class="card-label">Start here</p>
+        <h3>Starter task</h3>
+        <p class="price">$18 <span>one time</span></p>
+        <p class="plan-note">3 hours · one clearly defined task</p>
+        <ul class="checks">
+          <li>Scope agreed before work starts</li>
+          <li>Finished work with handoff notes</li>
+          <li>Suggested next priorities</li>
+        </ul>
+        <a class="btn btn-block" href="#contact">Start with a task</a>
+      </article>
+      <article class="card plan">
+        <p class="card-label">Regular help</p>
+        <h3>Part-time</h3>
+        <p class="price">$120 <span>per week</span></p>
+        <p class="plan-note">20 hours/week · 4 hours × 5 days</p>
+        <ul class="checks">
+          <li>Regular help with your task list</li>
+          <li>Listings, research, and store support</li>
+          <li>Weekly progress notes</li>
+        </ul>
+        <a class="btn btn-ghost btn-block" href="#contact">Let's talk</a>
+      </article>
+      <article class="card plan">
+        <p class="card-label">Go steady</p>
+        <h3>Full-time</h3>
+        <p class="price">$240 <span>per week</span></p>
+        <p class="plan-note">40 hours/week · 8 hours × 5 days</p>
+        <ul class="checks">
+          <li>Consistent daily schedule</li>
+          <li>Daily priorities, weekly recap</li>
+          <li>Start date based on availability</li>
+        </ul>
+        <a class="btn btn-ghost btn-block" href="#contact">Discuss full-time</a>
+      </article>
+    </div>
+    <p class="center muted small" data-show="human">Need fewer hours? A <strong>10-hour block is $60</strong>, or we can scope a one-time project.</p>
+
+    <div class="plans" data-show="cyborg">
       <article class="card plan featured">
         <p class="card-label">Start here</p>
         <h3>Workflow Blueprint</h3>
@@ -348,13 +474,28 @@
         <a class="btn btn-ghost btn-block" href="#contact">Discuss a project</a>
       </article>
     </div>
-    <p class="center muted small">Starting quotes, confirmed after checking your tools. App subscriptions and AI/API usage are not included.</p>
+    <p class="center muted small" data-show="cyborg">Starting quotes, confirmed after checking your tools. App subscriptions and AI/API usage are not included.</p>
 
-    <div class="ai-plans card" id="hourly">
+    <div class="ai-plans card" data-show="human">
       <div>
-        <p class="card-label">E-commerce &amp; VA support</p>
+        <p class="card-label">Cyborg mode</p>
+        <h3>Workflow automation packages</h3>
+        <p class="muted small">Separate from VA hours. Starting quotes, confirmed after checking your tools.</p>
+        <button type="button" class="link-btn" data-set-mode="cyborg">See them in cyborg mode →</button>
+      </div>
+      <ul class="ai-list">
+        <li><strong>Workflow Blueprint</strong><span>Map one process before building</span><b>$49</b></li>
+        <li><strong>Workflow Pilot</strong><span>One workflow, up to 2 apps</span><b>from $149</b></li>
+        <li><strong>Connected Workflow</strong><span>Up to 3 apps with routing</span><b>from $299</b></li>
+      </ul>
+    </div>
+
+    <div class="ai-plans card" data-show="cyborg">
+      <div>
+        <p class="card-label">Human mode</p>
         <h3>Hands-on help at $6/hr</h3>
         <p class="muted small">For product listings, product research, catalog cleanup, and day-to-day admin work. Start with one small task.</p>
+        <button type="button" class="link-btn" data-set-mode="human">See them in human mode →</button>
       </div>
       <ul class="ai-list">
         <li><strong>Starter task</strong><span>3 hours · one clearly defined task</span><b>$18</b></li>
@@ -375,6 +516,10 @@
       <p class="muted">Don't see yours? Ask me on a free call or by email.</p>
     </div>
     <div class="faq">
+      <details>
+        <summary>Can you do both for us?</summary>
+        <p>Yes. Human me can handle your listings and store work by the hour, and cyborg me can build automations as separate projects. Mix them however it fits your business.</p>
+      </details>
       <details>
         <summary>Zapier, Make, or n8n: which one do we need?</summary>
         <p>It depends on your apps, volume, and budget. I'll recommend one on our call, and if you already pay for a tool, I'll build in that.</p>
@@ -412,7 +557,8 @@
   <div class="wrap contact-grid">
     <div>
       <p class="eyebrow">Contact</p>
-      <h2>Which process makes your team sigh the loudest? <span class="mark">Let's start there.</span></h2>
+      <h2 data-show="human">Got products waiting to be listed? <span class="mark">Let's get them ready.</span></h2>
+      <h2 data-show="cyborg">Which process makes your team sigh the loudest? <span class="mark">Let's start there.</span></h2>
       <p>Tell me about your store, the process that slows your team down, and the tools you already use.</p>
       <p class="card-label steps-label">How it works</p>
       <ol class="steps" aria-label="How it works">
@@ -422,7 +568,8 @@
       </ol>
     </div>
     <div class="contact-links">
-      <a class="btn" href="https://calendly.com/josephberin12356/30min" target="_blank" rel="noopener">Let's find your first automation (free&nbsp;call)</a>
+      <a class="btn" data-show="human" href="https://calendly.com/josephberin12356/30min" target="_blank" rel="noopener">Get help with your listings (free&nbsp;call)</a>
+      <a class="btn" data-show="cyborg" href="https://calendly.com/josephberin12356/30min" target="_blank" rel="noopener">Let's find your first automation (free&nbsp;call)</a>
       <a class="contact-row" href="mailto:josephberin12356@gmail.com">
         <span>Email</span><strong>josephberin12356@gmail.com</strong>
       </a>
@@ -442,13 +589,17 @@
 <footer class="site-footer">
   <div class="wrap footer-inner">
     <p>© <span id="year">2026</span> Joseph Nacion Berin · E-commerce VA &amp; AI Automation Specialist</p>
-    <p class="footer-note">Handmade in Iloilo, Philippines. Automated only where it helps.</p>
+    <p class="footer-note" data-show="human">Handmade in Iloilo, Philippines. Automated only where it helps.</p>
+    <p class="footer-note" data-show="cyborg">Assembled in Iloilo, Philippines. Human-checked, always.</p>
     <a href="#top">Back to top ↑</a>
   </div>
 </footer>
 
 <div class="mobile-cta" id="mobile-cta">
-  <a class="btn btn-block" href="https://calendly.com/josephberin12356/30min" target="_blank" rel="noopener">Let's find your first automation (free&nbsp;call)</a>
+  <a class="btn btn-block" data-show="human" href="https://calendly.com/josephberin12356/30min" target="_blank" rel="noopener">Get help with your listings (free&nbsp;call)</a>
+  <a class="btn btn-block" data-show="cyborg" href="https://calendly.com/josephberin12356/30min" target="_blank" rel="noopener">Let's find your first automation (free&nbsp;call)</a>
 </div>
+<div class="mode-scan" aria-hidden="true"></div>
+<p class="sr-only" id="mode-status" aria-live="polite"></p>
 </body>
 </html>

@@ -23,6 +23,7 @@
   const scan = document.querySelector(".mode-scan");
   const themeColor = document.querySelector('meta[name="theme-color"]');
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const defaultTitle = document.title;
 
   const applyMode = (mode, byUser) => {
     mode = mode === "cyborg" ? "cyborg" : "human";
@@ -34,6 +35,9 @@
     root.dataset.mode = mode;
     modeButtons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.setMode === mode)));
     if (themeColor) themeColor.content = mode === "cyborg" ? "#0a1118" : "#faf7f0";
+    // The default load keeps the full title for search engines; the tab title follows the chosen mode
+    if (mode === "cyborg") document.title = "Joseph Berin — AI Automation Specialist";
+    else document.title = byUser ? "Joseph Berin — E-commerce VA" : defaultTitle;
     if (!byUser) return;
     try { localStorage.setItem("mode", mode); } catch (e) { /* private browsing */ }
     const url = new URL(window.location.href);
@@ -70,6 +74,5 @@
     watched.forEach((el) => io.observe(el));
   }
 
-  const year = document.getElementById("year");
-  if (year) year.textContent = new Date().getFullYear();
+  document.querySelectorAll(".year").forEach((el) => { el.textContent = new Date().getFullYear(); });
 })();

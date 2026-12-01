@@ -44,8 +44,8 @@
 <link rel="icon" href="favicon.svg">
 <link rel="preload" href="platypi.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=9">
-<script src="site.js?v=5" defer></script>
+<link rel="stylesheet" href="site.css?v=10">
+<script src="site.js?v=6" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -190,20 +190,19 @@
       <li class="note">Your weekly report takes half a day, and nobody reads past page one.</li>
       <li class="note">Your team uses ten apps, and none of them talk to each other.</li>
     </ul>
-    <p class="pain-close">Good news: a lot of this can be fixed. <a class="link-arrow" href="#services">Let's figure out where to start <span aria-hidden="true">→</span></a></p>
+    <p class="pain-close" data-show="human">Good news: this is exactly the kind of mess I like cleaning up. <a class="link-arrow" href="#services">See how I can help <span aria-hidden="true">→</span></a></p>
+    <p class="pain-close" data-show="cyborg">Good news: a lot of this can run on its own. <a class="link-arrow" href="#services">See what we can automate <span aria-hidden="true">→</span></a></p>
   </div>
 </section>
 
 <!-- Services -->
 <section class="section" id="services">
   <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow">Services</p>
-      <h2 data-show="human">The work behind your product pages, <em>handled.</em></h2>
-      <h2 data-show="cyborg">A few things we can put on <em>autopilot.</em></h2>
-    </div>
-
     <div class="service-group" data-show="human">
+      <div class="section-head">
+        <p class="eyebrow">Services</p>
+        <h2>The work behind your product pages, <em>handled.</em></h2>
+      </div>
       <div class="group-head">
         <h3>E-commerce support</h3>
         <p>Hands-on help for your online store, at $6/hr.</p>
@@ -226,10 +225,13 @@
         </article>
       </div>
       <p class="also-line">Also available at $6/hr: inbox &amp; calendar management, and Canva &amp; CapCut graphics.</p>
-      <p class="other-mode">Need things to run on their own? <button type="button" class="link-btn" data-set-mode="cyborg">Switch to cyborg Joseph →</button></p>
     </div>
 
     <div class="service-group" data-show="cyborg">
+      <div class="section-head">
+        <p class="eyebrow">Services</p>
+        <h2>A few things we can put on <em>autopilot.</em></h2>
+      </div>
       <div class="group-head">
         <h3>AI automation</h3>
         <p>Built in Zapier, Make, or n8n, starting with a $49 Blueprint.</p>
@@ -261,7 +263,6 @@
           <p>Approvals, reminders, and onboarding checklists that move along on their own.</p>
         </article>
       </div>
-      <p class="other-mode">Need hands-on help with your store? <button type="button" class="link-btn" data-set-mode="human">Switch to human Joseph →</button></p>
     </div>
   </div>
 </section>
@@ -269,11 +270,17 @@
 <!-- About -->
 <section class="section alt" id="about">
   <div class="wrap about-grid">
-    <div>
+    <div data-show="human">
+      <p class="eyebrow">About me</p>
+      <h2>I catch product data mistakes <span class="mark">before your customers do.</span></h2>
+      <p>I spent nearly 3 years keeping company records accurate at Coca-Cola Europacific Aboitiz Philippines. Now I bring that same care to your store: listings checked against their sources, consistent product details, and catalogs that stay tidy.</p>
+      <p>I communicate early, ask when something is unclear, and leave clear notes so you always know what was done and what still needs your decision.</p>
+    </div>
+    <div data-show="cyborg">
       <p class="eyebrow">About me</p>
       <h2>I'm the person who reads the error log <span class="mark">so you don't have to.</span></h2>
-      <p>I spent nearly 3 years keeping company records accurate at Coca-Cola Europacific Aboitiz Philippines. Now I bring that same care to your product listings and your workflows.</p>
-      <p>I communicate early, ask when something is unclear, and leave clear notes so you always know what was done and what still needs your decision.</p>
+      <p>I spent nearly 3 years keeping company records accurate at Coca-Cola Europacific Aboitiz Philippines. Now I build that same care into your workflows: mapped before they're built, tested with your team, and documented so anyone can follow them.</p>
+      <p>I communicate early, ask when something is unclear, and leave clear notes so you always know what each automation does and what still needs your decision.</p>
     </div>
     <div class="card experience">
       <div class="exp-head">
@@ -298,14 +305,16 @@
     <div class="section-head">
       <p class="eyebrow">Work samples</p>
       <h2>Here's my work. <em>Click around, it doesn't bite.</em></h2>
-      <p class="muted">Independent practice projects. Most use real, public product information. The data cleanup uses invented sample data. The brands mentioned are not clients.</p>
+      <p class="muted" data-show="human">Independent practice projects. Most use real, public product information. The data cleanup uses invented sample data. The brands mentioned are not clients.</p>
+      <p class="muted" data-show="cyborg">Independent practice projects: a demo you can run in your browser and an n8n workflow you can download. The stores mentioned are not clients.</p>
     </div>
-    <div class="work-grid">
+
+    <div class="work-grid" data-show="human">
       <a class="card work work-lead" href="catalog-review.html">
         <div class="work-body">
           <p class="card-label">E-commerce · Catalog review</p>
           <h3>24 products, 178 variants, one review</h3>
-          <p>Public product data from two online stores, collected with an adapted n8n workflow and organized with source links and review notes.</p>
+          <p>Public product data from two online stores, organized with source links, review notes, and a clear list of what needs checking.</p>
           <span class="more">Open the review →</span>
         </div>
         <dl class="stats">
@@ -313,12 +322,6 @@
           <div><dt>Variants</dt><dd>178</dd></div>
           <div><dt>Stores</dt><dd>2</dd></div>
         </dl>
-      </a>
-      <a class="card work" href="workflow-plan.html">
-        <p class="card-label">Workflow demo · Customer requests</p>
-        <h3>Customer request router</h3>
-        <p>An interactive demo that checks a request, picks the next step, and puts it in a review queue. Try it in your browser.</p>
-        <span class="more">Try the demo →</span>
       </a>
       <a class="card work" href="operations.html">
         <p class="card-label">Catalog research</p>
@@ -338,10 +341,38 @@
         <p>12 rows with mixed formats, typos, and duplicates, cleaned into 10 contacts with a full change log. Practice project with sample data.</p>
         <span class="more">See before &amp; after →</span>
       </a>
+      <a class="card work work-all compact" href="listing-research--index.html">
+        <p class="card-label">More</p>
+        <h3>Browse all project files</h3>
+        <p>Every sample in one place, with the source files you can download.</p>
+        <span class="more">See all files →</span>
+      </a>
+    </div>
+
+    <div class="work-grid" data-show="cyborg">
+      <a class="card work work-lead" href="workflow-plan.html">
+        <div class="work-body">
+          <p class="card-label">Workflow demo · Customer requests</p>
+          <h3>A request router you can run in your browser</h3>
+          <p>A support request comes in. The workflow checks the details, matches the order, picks a route, and puts a drafted reply in a review queue. Refunds always go to a person.</p>
+          <span class="more">Try the demo →</span>
+        </div>
+        <dl class="stats">
+          <div><dt>Steps</dt><dd>6</dd></div>
+          <div><dt>Scenarios</dt><dd>4</dd></div>
+          <div><dt>Exception routes</dt><dd>3</dd></div>
+        </dl>
+      </a>
+      <a class="card work work-side" href="catalog-review.html">
+        <p class="card-label">n8n workflow · Data capture</p>
+        <h3>178 product variants, collected automatically</h3>
+        <p>An n8n workflow, adapted from a library template, pulled public product data from two online stores. The workflow file is included to download.</p>
+        <span class="more">See the workflow →</span>
+      </a>
       <a class="card work work-all" href="listing-research--index.html">
         <p class="card-label">More</p>
         <h3>Browse all project files</h3>
-        <p>Every sample in one place, including the website content review, with the source files you can download.</p>
+        <p>Every sample in one place, with the source files you can download.</p>
         <span class="more">See all files →</span>
       </a>
     </div>
@@ -351,25 +382,43 @@
 <!-- Tools & setup -->
 <section class="section alt" id="tools">
   <div class="wrap tools-grid">
-    <div>
+    <div data-show="human">
       <p class="eyebrow">Tools I use</p>
       <h2>Ready to work in <em>your setup.</em></h2>
       <div class="tool-groups">
         <div>
-          <p class="group-label">Automation</p>
-          <ul class="chips" aria-label="Automation tools"><li>Zapier</li><li>Make</li><li>n8n</li></ul>
+          <p class="group-label">Catalog &amp; data</p>
+          <ul class="chips" aria-label="Catalog and data tools"><li>Google Sheets</li><li>Excel</li><li>Google Workspace</li><li>Microsoft 365</li></ul>
         </div>
         <div>
-          <p class="group-label">AI</p>
-          <ul class="chips" aria-label="AI tools"><li>ChatGPT</li><li>Claude</li><li>Gemini</li></ul>
+          <p class="group-label">Communication</p>
+          <ul class="chips" aria-label="Communication tools"><li>Gmail</li><li>Slack</li><li>Zoom</li><li>Google Meet</li><li>Discord</li></ul>
+        </div>
+        <div>
+          <p class="group-label">Organizing</p>
+          <ul class="chips" aria-label="Organizing tools"><li>Notion</li><li>Trello</li></ul>
+        </div>
+        <div>
+          <p class="group-label">Design &amp; writing</p>
+          <ul class="chips" aria-label="Design and writing tools"><li>Canva</li><li>CapCut</li><li>Grammarly</li><li>ChatGPT</li><li>Claude</li><li>Gemini</li></ul>
+        </div>
+      </div>
+    </div>
+    <div data-show="cyborg">
+      <p class="eyebrow">Tools I use</p>
+      <h2>The tools I <em>wire together.</em></h2>
+      <div class="tool-groups">
+        <div>
+          <p class="group-label">Automation platforms</p>
+          <ul class="chips" aria-label="Automation platforms"><li>Zapier</li><li>Make</li><li>n8n</li></ul>
+        </div>
+        <div>
+          <p class="group-label">AI models</p>
+          <ul class="chips" aria-label="AI models"><li>ChatGPT</li><li>Claude</li><li>Gemini</li></ul>
         </div>
         <div>
           <p class="group-label">Apps I connect</p>
           <ul class="chips" aria-label="Apps I connect"><li>Gmail</li><li>Google Sheets</li><li>Excel</li><li>Slack</li><li>Notion</li><li>Trello</li><li>Discord</li></ul>
-        </div>
-        <div>
-          <p class="group-label">Everyday tools</p>
-          <ul class="chips" aria-label="Everyday tools"><li>Google Workspace</li><li>Microsoft 365</li><li>Zoom</li><li>Google Meet</li><li>Canva</li><li>CapCut</li><li>Grammarly</li></ul>
         </div>
       </div>
     </div>
@@ -475,35 +524,6 @@
       </article>
     </div>
     <p class="center muted small" data-show="cyborg">Starting quotes, confirmed after checking your tools. App subscriptions and AI/API usage are not included.</p>
-
-    <div class="ai-plans card" data-show="human">
-      <div>
-        <p class="card-label">Cyborg mode</p>
-        <h3>Workflow automation packages</h3>
-        <p class="muted small">Separate from VA hours. Starting quotes, confirmed after checking your tools.</p>
-        <button type="button" class="link-btn" data-set-mode="cyborg">See them in cyborg mode →</button>
-      </div>
-      <ul class="ai-list">
-        <li><strong>Workflow Blueprint</strong><span>Map one process before building</span><b>$49</b></li>
-        <li><strong>Workflow Pilot</strong><span>One workflow, up to 2 apps</span><b>from $149</b></li>
-        <li><strong>Connected Workflow</strong><span>Up to 3 apps with routing</span><b>from $299</b></li>
-      </ul>
-    </div>
-
-    <div class="ai-plans card" data-show="cyborg">
-      <div>
-        <p class="card-label">Human mode</p>
-        <h3>Hands-on help at $6/hr</h3>
-        <p class="muted small">For product listings, product research, catalog cleanup, and day-to-day admin work. Start with one small task.</p>
-        <button type="button" class="link-btn" data-set-mode="human">See them in human mode →</button>
-      </div>
-      <ul class="ai-list">
-        <li><strong>Starter task</strong><span>3 hours · one clearly defined task</span><b>$18</b></li>
-        <li><strong>10-hour block</strong><span>For occasional tasks</span><b>$60</b></li>
-        <li><strong>Part-time</strong><span>20 hours/week · weekly progress notes</span><b>$120/wk</b></li>
-        <li><strong>Full-time</strong><span>40 hours/week · daily priorities, weekly recap</span><b>$240/wk</b></li>
-      </ul>
-    </div>
   </div>
 </section>
 
@@ -515,14 +535,36 @@
       <h2>Questions clients <em>often ask.</em></h2>
       <p class="muted">Don't see yours? Ask me on a free call or by email.</p>
     </div>
-    <div class="faq">
+    <div class="faq" data-show="human">
       <details>
-        <summary>Can you do both for us?</summary>
-        <p>Yes. Human me can handle your listings and store work by the hour, and cyborg me can build automations as separate projects. Mix them however it fits your business.</p>
+        <summary>What can fit in the $18 starter task?</summary>
+        <p>One clearly defined task that takes about 3 hours. For example: preparing a few product listings, cleaning up a product spreadsheet, or checking product details against the supplier's specs. We agree on the scope before I start, so you know exactly what you'll get.</p>
       </details>
+      <details>
+        <summary>Can I start small and add more hours later?</summary>
+        <p>Yes. Start with the $18 starter task or a 10-hour block ($60). When you're ready, move to part-time (20 hours/week) or full-time (40 hours/week).</p>
+      </details>
+      <details>
+        <summary>What access do you need to my store?</summary>
+        <p>Only what the task needs, and you decide what to share. A staff account on your store, shared folders, or a team login you control are usually enough. Access is agreed before work starts.</p>
+      </details>
+      <details>
+        <summary>Do you use AI tools?</summary>
+        <p>Yes, to draft and organize faster. I check every listing against its source before it reaches you, and I only use AI tools with your files if you're comfortable with it.</p>
+      </details>
+      <details>
+        <summary>Which time zones can you work in?</summary>
+        <p>I have a flexible schedule and can work US, UK, or AU hours, including graveyard shifts. We set the working hours together before we start.</p>
+      </details>
+    </div>
+    <div class="faq" data-show="cyborg">
       <details>
         <summary>Zapier, Make, or n8n: which one do we need?</summary>
         <p>It depends on your apps, volume, and budget. I'll recommend one on our call, and if you already pay for a tool, I'll build in that.</p>
+      </details>
+      <details>
+        <summary>What does the $49 Blueprint include?</summary>
+        <p>We map one process step by step, I recommend Zapier, Make, or n8n, and you get a clear plan to build from. Then you decide whether to build it.</p>
       </details>
       <details>
         <summary>Will the robots take over?</summary>
@@ -534,19 +576,11 @@
       </details>
       <details>
         <summary>What access do you need to our accounts?</summary>
-        <p>Only what the task needs, and you decide what to share. Shared folders, delegated inbox access, or a team login you control are usually enough. Access is agreed before work starts.</p>
+        <p>Only what the workflow needs, connected through accounts you control. Access is agreed before work starts.</p>
       </details>
       <details>
         <summary>Which time zones can you work in?</summary>
         <p>I have a flexible schedule and can work US, UK, or AU hours, including graveyard shifts. We set the working hours together before we start.</p>
-      </details>
-      <details>
-        <summary>Can I start small and add more hours later?</summary>
-        <p>Yes. Start with the $18 starter task or a 10-hour block ($60). When you're ready, move to part-time (20 hours/week) or full-time (40 hours/week).</p>
-      </details>
-      <details>
-        <summary>What can fit in the $18 starter task?</summary>
-        <p>One clearly defined task that takes about 3 hours. For example: cleaning up a spreadsheet, preparing a few product listings, or sorting and labeling an inbox. We agree on the scope before I start, so you know exactly what you'll get.</p>
       </details>
     </div>
   </div>
@@ -555,16 +589,26 @@
 <!-- Contact -->
 <section class="section contact" id="contact">
   <div class="wrap contact-grid">
-    <div>
+    <div data-show="human">
       <p class="eyebrow">Contact</p>
-      <h2 data-show="human">Got products waiting to be listed? <span class="mark">Let's get them ready.</span></h2>
-      <h2 data-show="cyborg">Which process makes your team sigh the loudest? <span class="mark">Let's start there.</span></h2>
-      <p>Tell me about your store, the process that slows your team down, and the tools you already use.</p>
+      <h2>Got products waiting to be listed? <span class="mark">Let's get them ready.</span></h2>
+      <p>Tell me about your store, the products you need help with, and your preferred schedule.</p>
       <p class="card-label steps-label">How it works</p>
       <ol class="steps" aria-label="How it works">
-        <li><strong>Free call</strong><span>Walk me through your store or the process that slows your team down.</span></li>
-        <li><strong>Start small</strong><span>An $18 starter task for store work, or a $49 Blueprint for an automation.</span></li>
-        <li><strong>Keep going</strong><span>Hourly support or a full build, tested with your team and handed over with clear notes.</span></li>
+        <li><strong>Free call</strong><span>Tell me about your store and the tasks you want off your plate.</span></li>
+        <li><strong>Starter task</strong><span>One clearly defined $18 task, scoped before I start, with handoff notes.</span></li>
+        <li><strong>Keep going</strong><span>A 10-hour block, part-time, or full-time. Whatever fits your workload.</span></li>
+      </ol>
+    </div>
+    <div data-show="cyborg">
+      <p class="eyebrow">Contact</p>
+      <h2>Which process makes your team sigh the loudest? <span class="mark">Let's start there.</span></h2>
+      <p>Tell me about the process that slows your team down and the tools you already use.</p>
+      <p class="card-label steps-label">How it works</p>
+      <ol class="steps" aria-label="How it works">
+        <li><strong>Free call</strong><span>Walk me through the process that slows your team down.</span></li>
+        <li><strong>Blueprint</strong><span>I map it step by step and recommend the right tool.</span></li>
+        <li><strong>Build</strong><span>I build it, test it with your team, and hand it over with clear notes.</span></li>
       </ol>
     </div>
     <div class="contact-links">
@@ -588,8 +632,9 @@
 
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <p>© <span id="year">2026</span> Joseph Nacion Berin · E-commerce VA &amp; AI Automation Specialist</p>
-    <p class="footer-note" data-show="human">Handmade in Iloilo, Philippines. Automated only where it helps.</p>
+    <p data-show="human">© <span class="year">2026</span> Joseph Nacion Berin · E-commerce VA</p>
+    <p data-show="cyborg">© <span class="year">2026</span> Joseph Nacion Berin · AI Automation Specialist</p>
+    <p class="footer-note" data-show="human">Handmade in Iloilo, Philippines.</p>
     <p class="footer-note" data-show="cyborg">Assembled in Iloilo, Philippines. Human-checked, always.</p>
     <a href="#top">Back to top ↑</a>
   </div>
